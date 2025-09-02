@@ -1,0 +1,114 @@
+/* General styles */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fffc00;
+  height: 100%;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-box {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  width: 300px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  text-align: left;
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.login-box label {
+  font-size: 12px;
+  font-weight: bold;
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  background-color: #fffc00;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.login-box button:hover {
+  background-color: #f3f300;
+}
+
+.links {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.links a {
+  text-decoration: none;
+  color: black;
+  font-size: 12px;
+}
+
+/* Launch page styles */
+.launch-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #fffc00;
+  text-align: center;
+}
+
+.launch-body h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.launch-body p {
+  max-width: 350px;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.launch-body img.syringe {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 15px;
+}
+
+.launch-body img.ghost {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+  animation: float 2s ease-in-out infinite;
+}
+
+/* Ghost floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}

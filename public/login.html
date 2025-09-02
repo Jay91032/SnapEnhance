@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SnapEnhance Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #fffc00; /* yellow background */
+    }
+    .login-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .input-group .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      width: 20px;
+      height: 20px;
+      fill: #666;
+    }
+    button {
+      background-color: #fffc00;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e6e200;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>SnapEnhance</h2>
+    <form action="/login" method="POST">
+      <div class="input-group">
+        <input type="text" name="email" placeholder="Email" required>
+      </div>
+      <div class="input-group">
+        <input type="password" name="password" id="password" placeholder="Password" required>
+        <svg class="toggle-password" id="togglePassword" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+          <path d="M572.52 241.4C518.84 135.9 407.88 64 288 64C168.12 64 
+            57.16 135.9 3.48 241.4a48.4 48.4 0 0 0 0 45.2C57.16 376.1 
+            168.12 448 288 448c119.88 0 230.84-71.9 284.52-161.4a48.4 
+            48.4 0 0 0 0-45.2zM288 400c-61.86 0-112-50.14-112-112s50.14-112 
+            112-112 112 50.14 112 112-50.14 112-112 112zm0-176c-35.29 0-64 
+            28.71-64 64s28.71 64 64 64 64-28.71 64-64-28.71-64-64-64z"/>
+        </svg>
+      </div>
+      <button type="submit">Log In</button>
+    </form>
+  </div>
+
+  <script>
+    const passwordField = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    togglePassword.addEventListener("click", () => {
+      const type = passwordField.type === "password" ? "text" : "password";
+      passwordField.type = type;
+
+      // Toggle SVG path for eye icon
+      if (type === "password") {
+        togglePassword.innerHTML = `
+          <path d="M572.52 241.4C518.84 135.9 407.88 64 288 64C168.12 64 
+            57.16 135.9 3.48 241.4a48.4 48.4 0 0 0 0 45.2C57.16 376.1 
+            168.12 448 288 448c119.88 0 230.84-71.9 284.52-161.4a48.4 
+            48.4 0 0 0 0-45.2zM288 400c-61.86 0-112-50.14-112-112s50.14-112 
+            112-112 112 50.14 112 112-50.14 112-112 112z"/>`;
+      } else {
+        togglePassword.innerHTML = `
+          <path d="M634 471L41 3.5C35.53-1.16 27.47-.54 22.89 4.94l-16 
+            19c-4.57 5.48-3.95 13.54 1.53 18.11l593 467.5c5.48 4.57 
+            13.54 3.95 18.11-1.53l16-19c4.57-5.48 3.95-13.54-1.53-18.11z"/>`;
+      }
+    });
+  </script>
+</body>
+</html>
